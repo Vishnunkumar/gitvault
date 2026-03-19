@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - onnx_models:/app/models   # CLIP ONNX weights — downloaded once
+      - embeddings:/app/data      # per-repo image embeddings
+    environment:
+      - HF_HOME=/app/models/hf_cache
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  onnx_models:
+  embeddings:
